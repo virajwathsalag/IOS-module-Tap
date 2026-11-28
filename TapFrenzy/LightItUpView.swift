@@ -22,6 +22,9 @@ struct LightItUpView: View {
     private let roundLength = 60
     private let maxLives = 3
 
+    // Persisted across launches (Tap Frenzy uses "highScore")
+    @AppStorage("lightItUpHighScore") private var highScore = 0
+
     // Game state (GamePhase comes from Tutorial 1: idle → playing → over)
     @State private var phase: GamePhase = .idle
     @State private var level: Level = .l1
@@ -29,6 +32,7 @@ struct LightItUpView: View {
     @State private var score = 0
     @State private var lives = 3
     @State private var timeRemaining: Double = 60
+    @State private var isNewBest = false
 
     // Timing
     @State private var startDate = Date()
@@ -230,6 +234,14 @@ struct LightItUpView: View {
                 Text("\(score)")
                     .font(.system(size: 72, weight: .bold, design: .rounded))
                     .monospacedDigit()
+                if isNewBest {
+                    Text("🎉 New best!")
+                        .font(.headline)
+                        .foregroundStyle(.orange)
+                }
+                Text("Best: \(highScore)")
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
 
                 Button(action: resetGame) {
                     Text("Play Again")
@@ -287,6 +299,7 @@ struct LightItUpView: View {
         let now = Date()
         score = 0
         lives = maxLives
+        isNewBest = false
         startDate = now
         timeRemaining = Double(roundLength)
         nextLightAt = now.addingTimeInterval(0.5)
@@ -386,10 +399,15 @@ struct LightItUpView: View {
         litUntil = nil
         bannerUntil = .distantPast
         phase = .over
+        if score > highScore {
+            highScore = score
+            isNewBest = true
+        }
     }
 
     private func resetGame() {
         score = 0
+        isNewBest = false
         lives = maxLives
         timeRemaining = Double(roundLength)
         setLevel(.l1)
