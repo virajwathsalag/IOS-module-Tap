@@ -18,8 +18,8 @@ struct LightItUpView: View {
 
     @Environment(\.dismiss) private var dismiss
 
-    // Round setup
-    private let roundLength = 60
+    // Round setup (round length is chosen in Settings on the Home screen)
+    @AppStorage("roundLength") private var roundLength = 60
     private let maxLives = 3
 
     // Persisted across launches (Tap Frenzy uses "highScore")
@@ -255,7 +255,7 @@ struct LightItUpView: View {
 
                 Button("Home") { dismiss() }
                     .font(.headline)
-                    .tint(.secondary)
+                    .tint(Color.secondary)
             }
             .padding(28)
             .frame(maxWidth: 320)

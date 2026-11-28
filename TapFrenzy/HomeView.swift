@@ -12,6 +12,9 @@ struct HomeView: View {
     // Best score for each mode (saved with @AppStorage)
     @AppStorage("highScore") private var tapFrenzyBest = 0
     @AppStorage("lightItUpHighScore") private var lightItUpBest = 0
+    @AppStorage("roundLength") private var roundLength = 60
+
+    @State private var showSettings = false
 
     var body: some View {
         NavigationStack {
@@ -49,7 +52,7 @@ struct HomeView: View {
                                 LightItUpView()
                             } label: {
                                 ModeButton(title: "Light It Up",
-                                           subtitle: "Tap the lit card in time",
+                                           subtitle: "Tap the lit card · \(roundLength)s",
                                            icon: "lightbulb.max.fill",
                                            color: .cyan,
                                            best: lightItUpBest)
@@ -60,6 +63,19 @@ struct HomeView: View {
                     .padding(24)
                     .frame(maxWidth: isLandscape ? 720 : 480)
                 }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                    }
+                    .accessibilityLabel("Settings")
+                }
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
             }
         }
         .tint(.white)
