@@ -37,7 +37,7 @@ struct SettingsView: View {
                 }
             }
         }
-        .tint(.pink)
+        .tint(Theme.tangerine)
         .presentationDetents([.medium])
     }
 }

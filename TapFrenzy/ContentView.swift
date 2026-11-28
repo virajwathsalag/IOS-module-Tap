@@ -96,18 +96,13 @@ struct ContentView: View {
     // MARK: - Pieces of the UI
 
     private var background: some View {
-        LinearGradient(
-            colors: [Color(red: 0.10, green: 0.09, blue: 0.20),
-                     Color(red: 0.20, green: 0.10, blue: 0.32)],
-            startPoint: .top, endPoint: .bottom
-        )
-        .ignoresSafeArea()
+        AppBackground()
     }
 
     private var header: some View {
         Text("Tap Frenzy")
             .font(.system(size: 34, weight: .heavy, design: .rounded))
-            .foregroundStyle(.white)
+            .foregroundStyle(Theme.mango)
     }
 
     private var scoreBoard: some View {
@@ -115,11 +110,11 @@ struct ContentView: View {
             Text("SCORE")
                 .font(.caption.weight(.semibold))
                 .tracking(2)
-                .foregroundStyle(.white.opacity(0.6))
+                .foregroundStyle(Theme.lime.opacity(0.8))
             Text("\(score)")
                 .font(.system(size: 64, weight: .bold, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.cream)
                 .scaleEffect(scorePulse ? 1.18 : 1.0)
                 .contentTransition(.numericText())
         }
@@ -130,12 +125,12 @@ struct ContentView: View {
             Text(timerLabel)
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(phase == .playing ? timerColor : .white.opacity(0.7))
+                .foregroundStyle(phase == .playing ? timerColor : Theme.cream.opacity(0.7))
 
             // Timer bar
             GeometryReader { bar in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(.white.opacity(0.15))
+                    Capsule().fill(Theme.cream.opacity(0.15))
                     Capsule()
                         .fill(timerColor)
                         .frame(width: bar.size.width * timeFraction)
@@ -151,16 +146,15 @@ struct ContentView: View {
                 Circle()
                     .fill(
                         RadialGradient(
-                            colors: [Color(red: 1.0, green: 0.42, blue: 0.55),
-                                     Color(red: 0.85, green: 0.15, blue: 0.40)],
+                            colors: [Theme.mango, Theme.tangerine, Theme.ember],
                             center: .topLeading, startRadius: 10, endRadius: size
                         )
                     )
-                    .shadow(color: Color(red: 1.0, green: 0.3, blue: 0.5).opacity(0.5),
-                            radius: 24, y: 10)
+                    .overlay(Circle().stroke(Theme.lime, lineWidth: size * 0.03))
+                    .shadow(color: Theme.tangerine.opacity(0.6), radius: 24, y: 10)
                 Text("TAP")
                     .font(.system(size: size * 0.22, weight: .black, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.cream)
             }
             .frame(width: size, height: size)
         }
@@ -191,7 +185,7 @@ struct ContentView: View {
             Label("Played \(gamesPlayed)", systemImage: "gamecontroller.fill")
         }
         .font(.footnote.weight(.medium))
-        .foregroundStyle(.white.opacity(0.6))
+        .foregroundStyle(Theme.cream.opacity(0.7))
     }
 
     private var gameOverCard: some View {
@@ -211,7 +205,7 @@ struct ContentView: View {
                 if isNewBest {
                     Text("🎉 New best!")
                         .font(.headline)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Theme.tangerine)
                 }
                 Text("Best: \(highScore)")
                     .font(.headline)
@@ -224,7 +218,7 @@ struct ContentView: View {
                         .padding(.vertical, 14)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(Color(red: 0.85, green: 0.15, blue: 0.40))
+                .tint(Theme.tangerine)
                 .padding(.top, 6)
             }
             .padding(28)
@@ -242,7 +236,7 @@ struct ContentView: View {
 
     /// Stretch goal: green → amber → red as time runs out.
     private var timerColor: Color {
-        timeFraction > 0.5 ? .green : (timeFraction > 0.25 ? .orange : .red)
+        timeFraction > 0.5 ? Theme.lime : (timeFraction > 0.25 ? Theme.mango : Theme.ember)
     }
 
     private var timerLabel: String {

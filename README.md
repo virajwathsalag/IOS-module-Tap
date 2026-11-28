@@ -14,12 +14,12 @@ SwiftUI app with two game modes, picked from a Home screen.
 
 ## Levels (60-second round)
 
-| Level | Time   | Cards | Lit window | Glow   |
-|-------|--------|-------|------------|--------|
-| L1    | 0–15s  | 3     | 1.20s      | cyan   |
-| L2    | 15–30s | 4     | 0.90s      | yellow |
-| L3    | 30–45s | 6     | 0.70s      | orange |
-| L4    | 45–60s | 9     | 0.55s      | white  |
+| Level | Time   | Cards | Lit window | Glow      |
+|-------|--------|-------|------------|-----------|
+| L1    | 0–15s  | 3     | 1.20s      | lime      |
+| L2    | 15–30s | 4     | 0.90s      | mango     |
+| L3    | 30–45s | 6     | 0.70s      | tangerine |
+| L4    | 45–60s | 9     | 0.55s      | cream     |
 
 The level goes up every quarter of the round, so 30s and 90s rounds scale the same way.
 
@@ -28,6 +28,7 @@ The level goes up every quarter of the round, so 30s and 90s rounds scale the sa
 | File | What it does |
 |------|--------------|
 | `TapFrenzyApp.swift` | App entry, opens `HomeView` |
+| `Theme.swift` | All colours (warm greens + oranges) and the shared `AppBackground` |
 | `HomeView.swift` | `NavigationStack`, two mode buttons, best score per mode |
 | `SettingsView.swift` | Settings sheet: round length 30 / 60 / 90s (`@AppStorage`) |
 | `ContentView.swift` | Tap Frenzy (Tutorial 1) |

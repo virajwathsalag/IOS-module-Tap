@@ -31,10 +31,13 @@ struct HomeView: View {
                         VStack(spacing: 6) {
                             Text("Tap Games")
                                 .font(.system(size: 44, weight: .heavy, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(
+                                    LinearGradient(colors: [Theme.lime, Theme.mango, Theme.tangerine],
+                                                   startPoint: .leading, endPoint: .trailing)
+                                )
                             Text("Pick a mode")
                                 .font(.headline)
-                                .foregroundStyle(.white.opacity(0.6))
+                                .foregroundStyle(Theme.cream.opacity(0.7))
                         }
 
                         buttons {
@@ -44,7 +47,7 @@ struct HomeView: View {
                                 ModeButton(title: "Tap Frenzy",
                                            subtitle: "Tap as fast as you can",
                                            icon: "hand.tap.fill",
-                                           color: .pink,
+                                           color: Theme.tangerine,
                                            best: tapFrenzyBest)
                             }
 
@@ -54,7 +57,7 @@ struct HomeView: View {
                                 ModeButton(title: "Light It Up",
                                            subtitle: "Tap the lit card · \(roundLength)s",
                                            icon: "lightbulb.max.fill",
-                                           color: .cyan,
+                                           color: Theme.leaf,
                                            best: lightItUpBest)
                             }
                         }
@@ -78,7 +81,7 @@ struct HomeView: View {
                 SettingsView()
             }
         }
-        .tint(.white)
+        .tint(Theme.cream)
     }
 }
 
@@ -96,7 +99,7 @@ struct ModeButton: View {
         HStack(spacing: 16) {
             Image(systemName: icon)
                 .font(.system(size: 28, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.cream)
                 .frame(width: 60, height: 60)
                 .background(color.gradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
@@ -105,41 +108,27 @@ struct ModeButton: View {
                     .font(.title2.weight(.bold))
                 Text(subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(Theme.cream.opacity(0.7))
                 Label("Best \(best)", systemImage: "trophy.fill")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(Theme.mango)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(Theme.cream)
 
             Spacer(minLength: 0)
 
             Image(systemName: "chevron.right")
                 .font(.headline)
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(color)
         }
         .padding(18)
         .frame(maxWidth: .infinity)
-        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .background(Theme.cream.opacity(0.08), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(.white.opacity(0.12), lineWidth: 1)
+                .stroke(color.opacity(0.6), lineWidth: 1.5)
         )
         .contentShape(Rectangle())
-    }
-}
-
-// MARK: - Shared background
-
-/// Same dark purple gradient as Tap Frenzy, so every screen matches.
-struct AppBackground: View {
-    var body: some View {
-        LinearGradient(
-            colors: [Color(red: 0.10, green: 0.09, blue: 0.20),
-                     Color(red: 0.20, green: 0.10, blue: 0.32)],
-            startPoint: .top, endPoint: .bottom
-        )
-        .ignoresSafeArea()
     }
 }
 

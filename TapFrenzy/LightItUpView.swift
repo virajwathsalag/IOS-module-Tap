@@ -102,7 +102,7 @@ struct LightItUpView: View {
     private var header: some View {
         Text("Light It Up")
             .font(.system(size: 34, weight: .heavy, design: .rounded))
-            .foregroundStyle(.white)
+            .foregroundStyle(Theme.lime)
     }
 
     /// Score · Level · Lives
@@ -123,7 +123,7 @@ struct LightItUpView: View {
                     }
                 }
                 .font(.title3)
-                .foregroundStyle(.pink)
+                .foregroundStyle(Theme.tangerine)
             }
         }
     }
@@ -133,11 +133,11 @@ struct LightItUpView: View {
             Text(title)
                 .font(.caption.weight(.semibold))
                 .tracking(2)
-                .foregroundStyle(.white.opacity(0.6))
+                .foregroundStyle(Theme.lime.opacity(0.8))
             content()
                 .font(.system(size: 34, weight: .bold, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.cream)
                 .frame(height: 40)
         }
         .frame(maxWidth: .infinity)
@@ -148,11 +148,11 @@ struct LightItUpView: View {
             Text(timerLabel)
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(phase == .playing ? timerColor : .white.opacity(0.7))
+                .foregroundStyle(phase == .playing ? timerColor : Theme.cream.opacity(0.7))
 
             GeometryReader { bar in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(.white.opacity(0.15))
+                    Capsule().fill(Theme.cream.opacity(0.15))
                     Capsule()
                         .fill(timerColor)
                         .frame(width: bar.size.width * timeFraction)
@@ -187,16 +187,16 @@ struct LightItUpView: View {
 
     private func cardView(_ card: Card) -> some View {
         let glow = level.color
-        let flash: Color? = (flashID == card.id) ? (flashIsGood ? .green : .red) : nil
+        let flash: Color? = (flashID == card.id) ? (flashIsGood ? Theme.leaf : Theme.ember) : nil
 
         return Button {
             handleTap(card)
         } label: {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(flash ?? (card.isLit ? glow : .white.opacity(0.10)))
+                .fill(flash ?? (card.isLit ? glow : Theme.cream.opacity(0.08)))
                 .overlay(
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .stroke(.white.opacity(card.isLit ? 0 : 0.12), lineWidth: 1)
+                        .stroke(Theme.tangerine.opacity(card.isLit ? 0 : 0.35), lineWidth: 1.5)
                 )
                 .shadow(color: card.isLit ? glow.opacity(0.7) : .clear, radius: 18)
                 .scaleEffect(card.isLit ? 1.08 : 1)
@@ -237,7 +237,7 @@ struct LightItUpView: View {
                 if isNewBest {
                     Text("🎉 New best!")
                         .font(.headline)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Theme.tangerine)
                 }
                 Text("Best: \(highScore)")
                     .font(.headline)
@@ -250,7 +250,7 @@ struct LightItUpView: View {
                         .padding(.vertical, 14)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(.cyan)
+                .tint(Theme.leaf)
                 .padding(.top, 6)
 
                 Button("Home") { dismiss() }
@@ -271,7 +271,7 @@ struct LightItUpView: View {
     }
 
     private var timerColor: Color {
-        timeFraction > 0.5 ? .green : (timeFraction > 0.25 ? .orange : .red)
+        timeFraction > 0.5 ? Theme.lime : (timeFraction > 0.25 ? Theme.mango : Theme.ember)
     }
 
     private var timerLabel: String {

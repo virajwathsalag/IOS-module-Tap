@@ -46,10 +46,10 @@ enum Level: Int, CaseIterable {
     /// Glow colour for the lit card — a new colour each level.
     var color: Color {
         switch self {
-        case .l1: return .cyan
-        case .l2: return .yellow
-        case .l3: return .orange
-        case .l4: return .white
+        case .l1: return Theme.lime
+        case .l2: return Theme.mango
+        case .l3: return Theme.tangerine
+        case .l4: return Theme.cream
         }
     }
 
