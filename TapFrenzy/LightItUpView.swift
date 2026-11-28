@@ -5,6 +5,7 @@
 //  A grid of cards. Every second or so one card lights up.
 //  Tap it before it goes dark to score. Tapping a wrong card, or
 //  letting the lit card go dark, costs a life. 3 lives per round.
+//  As the round goes on the Level changes: more cards, shorter window.
 //
 
 import SwiftUI
@@ -20,11 +21,10 @@ struct LightItUpView: View {
     // Round setup
     private let roundLength = 60
     private let maxLives = 3
-    private let gridCount = 3
-    private let litWindow = 1.2
 
     // Game state (GamePhase comes from Tutorial 1: idle → playing → over)
     @State private var phase: GamePhase = .idle
+    @State private var level: Level = .l1
     @State private var cards: [Card] = []
     @State private var score = 0
     @State private var lives = 3
@@ -39,6 +39,10 @@ struct LightItUpView: View {
     // Feedback flash: green on a correct tap, red on a wrong one
     @State private var flashID: UUID?
     @State private var flashIsGood = true
+
+    // "Level 2!" banner
+    @State private var showBanner = false
+    @State private var bannerUntil = Date.distantPast
 
     // Ticks 20× a second. Drives the clock, the lit window and the next light.
     private let ticker = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
@@ -59,19 +63,24 @@ struct LightItUpView: View {
                                 timerView
                             }
                             .frame(maxWidth: 300)
-                            grid
+                            grid(landscape: true)
                         }
                     } else {
                         VStack(spacing: 20) {
                             header
                             hud
                             timerView
-                            grid
+                            grid(landscape: false)
                         }
                     }
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 16)
+
+                if showBanner {
+                    levelBanner
+                        .transition(.scale(scale: 0.6).combined(with: .opacity))
+                }
 
                 if phase == .over {
                     roundOverCard
@@ -92,12 +101,16 @@ struct LightItUpView: View {
             .foregroundStyle(.white)
     }
 
-    /// Score · Lives
+    /// Score · Level · Lives
     private var hud: some View {
         HStack {
             stat("SCORE") {
                 Text("\(score)")
                     .contentTransition(.numericText())
+            }
+            stat("LEVEL") {
+                Text("\(level.rawValue)")
+                    .foregroundStyle(level.color)
             }
             stat("LIVES") {
                 HStack(spacing: 4) {
@@ -147,10 +160,10 @@ struct LightItUpView: View {
 
     /// The cards. Sized to fit whatever space is left, so the grid
     /// reflows in portrait and landscape.
-    private var grid: some View {
+    private func grid(landscape: Bool) -> some View {
         GeometryReader { area in
             let spacing: CGFloat = 14
-            let cols = 3
+            let cols = level.columns(landscape: landscape)
             let rows = max(1, (cards.count + cols - 1) / cols)
             let side = max(0, min(
                 (area.size.width - spacing * CGFloat(cols - 1)) / CGFloat(cols),
@@ -169,7 +182,7 @@ struct LightItUpView: View {
     }
 
     private func cardView(_ card: Card) -> some View {
-        let glow = Color.yellow
+        let glow = level.color
         let flash: Color? = (flashID == card.id) ? (flashIsGood ? .green : .red) : nil
 
         return Button {
@@ -188,6 +201,16 @@ struct LightItUpView: View {
         .buttonStyle(PressableButtonStyle())
         .disabled(phase == .over)
         .accessibilityLabel(card.isLit ? "Lit card" : "Card")
+    }
+
+    private var levelBanner: some View {
+        Text("Level \(level.rawValue)!")
+            .font(.system(size: 44, weight: .heavy, design: .rounded))
+            .foregroundStyle(level.color)
+            .padding(.horizontal, 32)
+            .padding(.vertical, 18)
+            .background(.ultraThinMaterial, in: Capsule())
+            .allowsHitTesting(false)
     }
 
     private var roundOverCard: some View {
@@ -272,11 +295,21 @@ struct LightItUpView: View {
 
     /// Runs on every timer tick.
     private func tick(_ now: Date) {
+        updateBanner(now)
         guard phase == .playing else { return }
 
         let elapsed = now.timeIntervalSince(startDate)
         timeRemaining = max(0, Double(roundLength) - elapsed)
         if timeRemaining <= 0 { endGame(); return }
+
+        // Level up? The grid reflows because the card count comes from the level.
+        let newLevel = Level(progress: elapsed / Double(roundLength))
+        if newLevel != level {
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { setLevel(newLevel) }
+            bannerUntil = now.addingTimeInterval(1.0)
+            nextLightAt = now.addingTimeInterval(1.0)
+            return
+        }
 
         // The lit card went dark before it was tapped → missed.
         if let litUntil, now >= litUntil, let lit = cards.first(where: \.isLit) {
@@ -299,7 +332,22 @@ struct LightItUpView: View {
         }
         cards[index].isLit = true
         lastLitIndex = index
-        litUntil = now.addingTimeInterval(litWindow)
+        litUntil = now.addingTimeInterval(level.litWindow)
+    }
+
+    /// Switches level and deals a fresh set of cards for it.
+    private func setLevel(_ newLevel: Level) {
+        level = newLevel
+        cards = (0..<newLevel.gridCount).map { _ in Card() }
+        litUntil = nil
+        lastLitIndex = nil
+    }
+
+    private func updateBanner(_ now: Date) {
+        let show = now < bannerUntil
+        if show != showBanner {
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { showBanner = show }
+        }
     }
 
     /// Turns every card off and schedules the next one.
@@ -336,6 +384,7 @@ struct LightItUpView: View {
     private func endGame() {
         for i in cards.indices { cards[i].isLit = false }
         litUntil = nil
+        bannerUntil = .distantPast
         phase = .over
     }
 
@@ -343,9 +392,7 @@ struct LightItUpView: View {
         score = 0
         lives = maxLives
         timeRemaining = Double(roundLength)
-        cards = (0..<gridCount).map { _ in Card() }
-        litUntil = nil
-        lastLitIndex = nil
+        setLevel(.l1)
         flashID = nil
         phase = .idle
     }
