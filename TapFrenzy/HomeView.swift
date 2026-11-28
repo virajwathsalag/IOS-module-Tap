@@ -31,10 +31,7 @@ struct HomeView: View {
                         VStack(spacing: 6) {
                             Text("Tap Games")
                                 .font(.system(size: 44, weight: .heavy, design: .rounded))
-                                .foregroundStyle(
-                                    LinearGradient(colors: [Theme.lime, Theme.mango, Theme.tangerine],
-                                                   startPoint: .leading, endPoint: .trailing)
-                                )
+                                .foregroundStyle(Theme.tangerine)
                             Text("Pick a mode")
                                 .font(.headline)
                                 .foregroundStyle(Theme.cream.opacity(0.7))
@@ -101,7 +98,7 @@ struct ModeButton: View {
                 .font(.system(size: 28, weight: .bold))
                 .foregroundStyle(Theme.cream)
                 .frame(width: 60, height: 60)
-                .background(color.gradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(color, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)

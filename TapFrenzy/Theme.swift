@@ -10,9 +10,8 @@ import SwiftUI
 
 enum Theme {
 
-    // MARK: Background (deep jungle green fading into burnt orange)
-    static let bgTop    = Color(red: 0.05, green: 0.22, blue: 0.13)
-    static let bgBottom = Color(red: 0.32, green: 0.14, blue: 0.04)
+    // MARK: Background (one flat deep jungle green)
+    static let background = Color(red: 0.05, green: 0.22, blue: 0.13)
 
     // MARK: Greens
     static let lime = Color(red: 0.66, green: 0.92, blue: 0.26)   // bright, zingy
@@ -27,13 +26,10 @@ enum Theme {
     static let cream = Color(red: 1.00, green: 0.96, blue: 0.86)   // warm white
 }
 
-/// The gradient behind every screen, so they all match.
+/// The solid colour behind every screen, so they all match.
 struct AppBackground: View {
     var body: some View {
-        LinearGradient(
-            colors: [Theme.bgTop, Theme.bgBottom],
-            startPoint: .top, endPoint: .bottom
-        )
-        .ignoresSafeArea()
+        Theme.background
+            .ignoresSafeArea()
     }
 }

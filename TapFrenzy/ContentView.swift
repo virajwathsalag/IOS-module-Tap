@@ -144,12 +144,7 @@ struct ContentView: View {
         Button(action: handleTap) {
             ZStack {
                 Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [Theme.mango, Theme.tangerine, Theme.ember],
-                            center: .topLeading, startRadius: 10, endRadius: size
-                        )
-                    )
+                    .fill(Theme.tangerine)
                     .overlay(Circle().stroke(Theme.lime, lineWidth: size * 0.03))
                     .shadow(color: Theme.tangerine.opacity(0.6), radius: 24, y: 10)
                 Text("TAP")
