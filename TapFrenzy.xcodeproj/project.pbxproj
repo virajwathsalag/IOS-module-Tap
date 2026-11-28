@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A10000000000000000000007 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* Card.swift */; };
 		A10000000000000000000006 /* LightItUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* LightItUpView.swift */; };
 		A10000000000000000000005 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* HomeView.swift */; };
 		A10000000000000000000001 /* TapFrenzyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* TapFrenzyApp.swift */; };
@@ -16,6 +17,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A20000000000000000000007 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		A20000000000000000000006 /* LightItUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightItUpView.swift; sourceTree = "<group>"; };
 		A20000000000000000000005 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		A20000000000000000000000 /* TapFrenzy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TapFrenzy.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -49,6 +51,7 @@
 			children = (
 				A20000000000000000000001 /* TapFrenzyApp.swift */,
 				A20000000000000000000002 /* ContentView.swift */,
+				A20000000000000000000007 /* Card.swift */,
 				A20000000000000000000006 /* LightItUpView.swift */,
 				A20000000000000000000005 /* HomeView.swift */,
 				A20000000000000000000003 /* Assets.xcassets */,
@@ -145,6 +148,7 @@
 			files = (
 				A10000000000000000000002 /* ContentView.swift in Sources */,
 				A10000000000000000000001 /* TapFrenzyApp.swift in Sources */,
+				A10000000000000000000007 /* Card.swift in Sources */,
 				A10000000000000000000006 /* LightItUpView.swift in Sources */,
 				A10000000000000000000005 /* HomeView.swift in Sources */,
 			);
